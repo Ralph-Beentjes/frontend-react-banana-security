@@ -6,7 +6,7 @@ import {AuthContext} from "../context/AuthContext";
 function NavBar() {
   const navigate = useNavigate();
 
-  const { auth } = useContext(AuthContext);
+  const { isAuth } = useContext(AuthContext);
   const { login } = useContext(AuthContext);
   const { logout } = useContext(AuthContext);
 
@@ -21,10 +21,10 @@ function NavBar() {
           </span>
         </Link>
 
-        {auth === false && <div>
+        {isAuth === false && <div>
             <button
                 type="button"
-                onClick={login}
+                onClick={() => navigate('/signin')}
             > Log in
             </button>
             <button
@@ -34,7 +34,7 @@ function NavBar() {
             </button>
         </div>}
 
-        {auth === true && <div>
+        {isAuth === true && <div>
             <button
                 type="button"
                 onClick={logout}
