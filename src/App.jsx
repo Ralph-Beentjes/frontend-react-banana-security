@@ -9,7 +9,11 @@ import './App.css';
 import {AuthContext} from "./context/AuthContext";
 
 function App() {
-    const { auth } = useContext(AuthContext);
+    const { isAuth, status } = useContext(AuthContext);
+
+    if (status === 'pending'){
+        return <p>Loading...</p>
+    }
 
     return (
     <>
@@ -17,7 +21,7 @@ function App() {
       <div className="content">
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/profile" element={auth === true ? <Profile /> : <Navigate to="/" />} />
+          <Route path="/profile" element={ isAuth ? <Profile /> : <Navigate to="/" />} />
           <Route path="/signin" element={<SignIn />} />
           <Route path="/signup" element={<SignUp />} />
         </Routes>
